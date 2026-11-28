@@ -312,14 +312,6 @@
           "alt": "Turkish coffee in a small cup on a saucer"
         },
         {
-          "id": "water",
-          "name": "Bottled Water",
-          "price": 2.0,
-          "img": "bottled-water",
-          "desc": "",
-          "alt": "Bottle of water"
-        },
-        {
           "id": "soft-drinks",
           "name": "Soft Drinks",
           "price": 3.0,

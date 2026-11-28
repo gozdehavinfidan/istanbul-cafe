@@ -117,7 +117,7 @@ def run(base, shots, chrome):
                     img: d.querySelector('img').getAttribute('src').replace('assets/img/menu/', ''),
                     alt: d.querySelector('img').alt }))""")
                 exp = expected_items()
-                check(len(rendered) == len(exp) == 35, f"dish count rendered={len(rendered)} expected={len(exp)}")
+                check(len(rendered) == len(exp) == 34, f"dish count rendered={len(rendered)} expected={len(exp)}")
                 for e, r in zip(exp, rendered):
                     for k in ("id", "cat", "name", "img", "alt"):
                         check(e[k] == r[k], f"menu mismatch {e['id']}.{k}: expected {e[k]!r}, got {r[k]!r}")
@@ -206,7 +206,7 @@ def run(base, shots, chrome):
         page = ctx.new_page()
         page.goto(base, wait_until="networkidle")
         n = page.evaluate("document.querySelectorAll('.dish').length") if False else page.locator(".dish").count()
-        check(n == 35, f"no-JS: only {n} dishes visible")
+        check(n == 34, f"no-JS: only {n} dishes visible")
         print("[no-js] checked")
         ctx.close()
         browser.close()

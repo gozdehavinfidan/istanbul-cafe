@@ -250,17 +250,35 @@ ul { margin: 0; padding: 0; list-style: none; }
   opacity: calc(1 - var(--p) * 1.4);
 }
 @media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  /* Where the skyline starts on screen. The 16:9 .frame is as wide as the larger of the
+     viewport and the hero height x 16/9, centred (--focus 50%). The first landmark
+     (the aqueduct arches) sits at x = 712 of 1600 in the artwork, so on screen it starts at
+     50vw + (712/1600 - .5) x frame width. The headline is kept left of that line. */
+  :root {
+    --frame-w: max(100vw, max(100svh, 680px) * 16 / 9);
+    --skyline-x: calc(50vw - .055 * var(--frame-w));
+    /* left edge of the hero column: the wide column, pulled in when the skyline comes close */
+    --hero-x: max(var(--gutter), min(calc((100vw - var(--maxw-wide)) / 2 + var(--gutter)), .25 * var(--skyline-x)));
+    /* text width that stays clear of the skyline (padding + a safe gap subtracted) */
+    --hero-room: calc(var(--skyline-x) - var(--hero-x) - var(--gutter) - clamp(32px, 3vw, 96px));
+  }
+  /* the header brand lines up with the headline */
+  .site-header__inner { max-width: none; padding-inline: calc(var(--hero-x) + var(--gutter)); }
   /* content is centred vertically in the hero and lifted a little so it stays in the sky */
   .hero { place-items: center start; }
   .hero__content {
     --hero-lift: 18vh; /* extra space below the block: larger = headline sits higher */
-    /* grows with screen height (16px up to ~1080px tall, about 21px on a 1440px tall 34" ultrawide) */
-    font-size: clamp(1rem, min(1.48vh, 1.25vw), 1.45rem);
-    text-align: left; width: min(46vw, 40em); max-width: none;
-    margin-left: max(var(--gutter), calc((100vw - var(--maxw-wide)) / 2 + var(--gutter)));
+    /* grows with screen height (16px up to ~1080px tall, about 21px on a 1440px tall 34" ultrawide),
+       but shrinks when the free sky left of the skyline is narrow (the button row is ~29em) */
+    font-size: min(clamp(1rem, min(1.48vh, 1.25vw), 1.45rem), max(13px, var(--hero-room) / 29));
+    text-align: left; max-width: none;
+    width: min(46vw, 40em, calc(var(--hero-room) + 2 * var(--gutter)));
+    margin-left: var(--hero-x);
     padding-top: var(--header-h);
     padding-bottom: var(--hero-lift);
   }
+  /* "ISTANBUL" is ~4.9 title-em wide: the title never reaches the skyline */
+  .hero__content .hero__title { font-size: min(clamp(3rem, min(9.5vw, 12vh), 6.6em), 13.5vw, var(--hero-room) / 5.1); }
   .hero__flourish { margin-left: 0 !important; transform-origin: left center !important; }
   .hero__actions { justify-content: flex-start !important; }
   /* buttons scale with the hero (identical to the base .btn sizes at a 16px base) */

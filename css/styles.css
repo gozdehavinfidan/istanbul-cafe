@@ -669,8 +669,7 @@ address p { margin-bottom: .9em; }
 .site-footer__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 8px; margin-bottom: 24px; }
 .site-footer__links a { display: inline-block; padding: 10px 12px; text-decoration: none; color: var(--cream); font-size: .78rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; }
 .site-footer__links a:hover { color: #fff; text-decoration: underline; text-underline-offset: 6px; }
-.site-footer__credits, .site-footer__copy { font-size: .85rem; max-width: 62ch; margin-inline: auto; }
-.site-footer__credits a { color: var(--turq-300); }
+.site-footer__copy { font-size: .85rem; max-width: 62ch; margin-inline: auto; }
 
 /* print: a clean menu */
 @media print {

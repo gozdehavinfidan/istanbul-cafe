@@ -583,7 +583,7 @@ def chips_html():
 # ---------------------------------------------------------------------------- share
 # Set this to the live address (e.g. "https://istanbulcafequartzsite.com") and rebuild.
 # Link previews (WhatsApp, iMessage, Facebook, X) only load an image from an absolute URL.
-SITE_URL = "https://gozdehavinfidan.github.io/istanbul-cafe"
+SITE_URL = "https://istanbulcafeqz.com"
 
 SHARE_TITLE = "Istanbul Café Quartzsite | Authentic Turkish Cuisine"
 SHARE_DESC = "Meze, grilled kebabs, gyro and baklava in Quartzsite, Arizona, inspired by the everyday cooking of Istanbul."
